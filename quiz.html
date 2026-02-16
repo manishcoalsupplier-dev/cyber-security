@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cyber Security Quiz</title>
+</head>
+<body>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyApmJqp9wlQm4oCP5Tw_Efc3xTNiW4iOi0",
+    authDomain: "cyber-quiz-f8f66.firebaseapp.com",
+    projectId: "cyber-quiz-f8f66",
+    storageBucket: "cyber-quiz-f8f66.firebasestorage.app",
+    messagingSenderId: "554312654429",
+    appId: "1:554312654429:web:310f71088ec7dc1e0e77b4",
+    measurementId: "G-XLN09VHYQZ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+<h2>Cyber Security Quiz</h2>
+
+<p>Select Name:</p>
+<select id="name">
+  <option value="">-- Select Name --</option>
+  <option value="Aanya">Aanya</option>
+  <option value="Aarav">Aarav</option>
+  <option value="Daksh">Daksh</option>
+  <option value="Divyansh">Divyansh</option>
+  <option value="Kartik">Kartik</option>
+  <option value="Aatharv">Aatharv</option>
+  <option value="Chirag">Chirag</option>
+</select>
+
+<p>Select Class:</p>
+<select id="class">
+  <option value="">-- Select Class --</option>
+  <option value="5">5</option>
+  <option value="6">6</option>
+  <option value="7">7</option>
+  <option value="8">8</option>
+</select>
+
+<p>Select Section:</p>
+<select id="section">
+  <option value="">-- Select Section --</option>
+  <option value="A">A</option>
+  <option value="B">B</option>
+  <option value="C">C</option>
+</select>
+
+<p>Select Roll No:</p>
+<select id="roll">
+  <option value="">-- Select Roll No --</option>
+  <option value="1">1</option>
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+  <option value="5">5</option>
+  <option value="6">6</option>
+  <option value="7">7</option>
+  <option value="8">8</option>
+  <option value="9">9</option>
+</select>
+
+<br><br>
+<button onclick="start()">Start</button>
+
+<div id="quiz" style="display:none;">
+  <p>1. What is phishing?</p>
+  <button onclick="answer(1)">Stealing info</button>
+  <button onclick="answer(0)">Protecting data</button>
+</div>
+
+<p id="result"></p>
+
+<h3>Saved Scores</h3>
+<ul id="list"></ul>
+
+<script>
+let student = "";
+let studentClass = "";
+let section = "";
+let roll = "";
+let score = 0;
+
+function start() {
+  student = document.getElementById("name").value;
+  studentClass = document.getElementById("class").value;
+  section = document.getElementById("section").value;
+  roll = document.getElementById("roll").value;
+
+  if (student === "" || studentClass === "" || section === "" || roll === "") {
+    alert("Please fill all details");
+    return;
+  }
+
+  score = 0;
+  document.getElementById("quiz").style.display = "block";
+}
+
+function answer(val) {
+  score = val;
+  save();
+
+  document.getElementById("result").innerText =
+    student + " | Class " + studentClass +
+    " | Section " + section +
+    " | Roll No " + roll +
+    " scored " + score + "/1";
+
+  document.getElementById("quiz").style.display = "none";
+  show();
+}
+
+function save() {
+  let data = JSON.parse(localStorage.getItem("scores")) || [];
+
+  let existing = data.find(x =>
+    x.name === student &&
+    x.class === studentClass &&
+    x.section === section &&
+    x.roll === roll
+  );
+
+  if (existing) {
+    existing.score = score;
+  } else {
+    data.push({
+      name: student,
+      class: studentClass,
+      section: section,
+      roll: roll,
+      score: score
+    });
+  }
+
+  localStorage.setItem("scores", JSON.stringify(data));
+}
+
+function show() {
+  let data = JSON.parse(localStorage.getItem("scores")) || [];
+  let ul = document.getElementById("list");
+  ul.innerHTML = "";
+
+  data.forEach(x => {
+    let li = document.createElement("li");
+    li.innerText =
+      x.name + " | Class " + x.class +
+      " | Section " + x.section +
+      " | Roll No " + x.roll +
+      " | Score: " + x.score;
+    ul.appendChild(li);
+  });
+}
+
+show();
+</script>
+
+</body>
+</html>
